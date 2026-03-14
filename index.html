@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSA Event Registration — S.Y. 2026–2027</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══════════════ ATMOSPHERIC BACKGROUND ══════════════ -->
+<div class="bg-atmosphere">
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-noise"></div>
+    <div class="blood-drip"></div>
+</div>
+
+<!-- ══════════════ ANNOUNCEMENTS TICKER ══════════════ -->
+<div class="ticker-bar" id="tickerBar">
+    <span class="ticker-label"><i class="fa-solid fa-bullhorn"></i> ANNOUNCEMENTS</span>
+    <div class="ticker-track">
+        <div class="ticker-content" id="tickerContent">Loading announcements...</div>
+    </div>
+    <button class="ticker-close" onclick="document.getElementById('tickerBar').style.display='none'"><i class="fa-solid fa-xmark"></i></button>
+</div>
+
+<!-- ══════════════ MAIN WRAPPER ══════════════ -->
+<div class="page-wrapper">
+
+    <!-- TOP NAV -->
+    <nav class="top-nav">
+        <div class="nav-brand">
+            <div class="brand-crest">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div class="brand-text">
+                <span class="brand-title">OFFICE OF STUDENT AFFAIRS</span>
+                <span class="brand-sub">University Event Registration Portal</span>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="#events-section" class="nav-link"><i class="fa-solid fa-calendar-days"></i> Events</a>
+            <a href="track.php" class="nav-link"><i class="fa-solid fa-magnifying-glass"></i> Track</a>
+            <a href="admin_login.php" class="nav-link nav-admin"><i class="fa-solid fa-lock"></i> Admin</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <div class="hero-badge">S.Y. 2026–2027</div>
+        <h1 class="hero-title">
+            <span class="hero-title-line1">STUDENT EVENT</span>
+            <span class="hero-title-line2">REGISTRATION</span>
+        </h1>
+        <p class="hero-sub">Join university events. Build memories. Leave your mark.</p>
+        <div class="hero-stats" id="heroStats">
+            <div class="stat-item">
+                <span class="stat-num" id="statEvents">5</span>
+                <span class="stat-label">Events</span>
+            </div>
+            <div class="stat-sep">·</div>
+            <div class="stat-item">
+                <span class="stat-num" id="statRegistered">—</span>
+                <span class="stat-label">Registered</span>
+            </div>
+            <div class="stat-sep">·</div>
+            <div class="stat-item">
+                <span class="stat-num" id="statSlots">—</span>
+                <span class="stat-label">Slots Left</span>
+            </div>
+        </div>
+        <button class="hero-cta" onclick="document.getElementById('mainForm').scrollIntoView({behavior:'smooth'})">
+            <span>REGISTER NOW</span>
+            <i class="fa-solid fa-arrow-down"></i>
+        </button>
+    </section>
+
+    <!-- EVENTS CARDS SECTION -->
+    <section class="events-section" id="events-section">
+        <div class="section-header">
+            <div class="section-tag">UPCOMING</div>
+            <h2 class="section-title">Featured Events</h2>
+        </div>
+        <div class="events-grid" id="eventsGrid">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- ══════ MULTI-STEP REGISTRATION FORM ══════ -->
+    <section class="form-section" id="mainForm">
+        <div class="form-section-header">
+            <div class="section-tag">REGISTRATION</div>
+            <h2 class="section-title">Fill Out Your Details</h2>
+            <p>Complete all steps carefully. Your registration code will be emailed upon submission.</p>
+        </div>
+
+        <!-- STEP PROGRESS -->
+        <div class="step-progress">
+            <div class="step-item active" data-step="1">
+                <div class="step-circle"><span>01</span></div>
+                <span class="step-label">Personal</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step-item" data-step="2">
+                <div class="step-circle"><span>02</span></div>
+                <span class="step-label">Profile</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step-item" data-step="3">
+                <div class="step-circle"><span>03</span></div>
+                <span class="step-label">Event</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step-item" data-step="4">
+                <div class="step-circle"><span>04</span></div>
+                <span class="step-label">Review</span>
+            </div>
+        </div>
+
+        <form id="regForm" novalidate enctype="multipart/form-data">
+
+            <!-- ═══ STEP 1: PERSONAL INFORMATION ═══ -->
+            <div class="form-step active" id="step1">
+                <div class="step-heading">
+                    <div class="step-num-badge">01</div>
+                    <h3>Personal Information</h3>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="field-group">
+                        <label class="field-label">Full Name <span class="req">*</span></label>
+                        <div class="field-wrap">
+                            <i class="fa-regular fa-user field-ico"></i>
+                            <input type="text" id="fullName" placeholder="Last, First M.I." required>
+                        </div>
+                        <span class="field-error" id="err-fullName"></span>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label">Student Number <span class="req">*</span></label>
+                        <div class="field-wrap">
+                            <i class="fa-solid fa-id-card field-ico"></i>
+                            <input type="text" id="studentNo" placeholder="e.g. 2024-0012" required>
+                        </div>
+                        <span class="field-error" id="err-studentNo"></span>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label">Email Address <span class="req">*</span></label>
+                        <div class="field-wrap">
+                            <i class="fa-regular fa-envelope field-ico"></i>
+                            <input type="email" id="email" placeholder="you@university.edu" required>
+                        </div>
+                        <span class="field-error" id="err-email"></span>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label">Contact Number</label>
+                        <div class="field-wrap">
+                            <i class="fa-solid fa-phone field-ico"></i>
+                            <input type="text" id="contactNo" placeholder="09XX-XXX-XXXX">
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label">Age</label>
+                        <div class="field-wrap">
+                            <i class="fa-solid fa-calendar field-ico"></i>
+                            <input type="number" id="age" placeholder="e.g. 20" min="15" max="60">
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label">Birthdate</label>
+                        <div class="field-wrap">
+                            <i class="fa-solid fa-cake-candles field-ico"></i>
+                            <input type="date" id="birthdate">
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label">Sex</label>
+                        <div class="sex-toggle" id="sexToggle">
+                            <button type="button" class="sex-btn active" data-val="Male"><i class="fa-solid fa-mars"></i> Male</button>
+                            <button type="button" class="sex-btn" data-val="Female"><i class="fa-solid fa-venus"></i> Female</button>
+                            <button type="button" class="sex-btn" data-val="Other"><i class="fa-solid fa-genderless"></i> Other</button>
+                        </div>
+                        <input type="hidden" id="sex" value="Male">
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label">Emergency Contact</label>
+                        <div class="field-wrap">
+                            <i class="fa-solid fa-heart-pulse field-ico"></i>
+                            <input type="text" id="emergencyContact" placeholder="Name & Phone No.">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Year Level -->
+                <div class="field-group mt-20">
+                    <label class="field-label">Year Level <span class="req">*</span></label>
+                    <div class="year-pills" id="yearPills">
+                        <button type="button" class="year-pill" data-val="1">1st Year</button>
+                        <button type="button" class="year-pill" data-val="2">2nd Year</button>
+                        <button type="button" class="year-pill" data-val="3">3rd Year</button>
+                        <button type="button" class="year-pill" data-val="4">4th Year</button>
+                        <button type="button" class="year-pill" data-val="5th+">5th Year+</button>
+                    </div>
+                    <input type="hidden" id="yearLevel" required>
+                    <span class="field-error" id="err-yearLevel"></span>
+                </div>
+
+                <!-- Course -->
+                <div class="field-group mt-20">
+                    <label class="field-label">Course / Program <span class="req">*</span></label>
+                    <div class="select-wrap">
+                        <select id="courseSelect" required>
+                            <option value="" disabled selected>— Select Your Course —</option>
+                            <option value="BSCpE">BS Computer Engineering</option>
+                            <option value="BSCS">BS Computer Science</option>
+                            <option value="BSIT">BS Information Technology</option>
+                            <option value="BSN">BS Nursing</option>
+                            <option value="BSA">BS Accountancy</option>
+                            <option value="BSED">BS Education</option>
+                            <option value="BSBA">BS Business Administration</option>
+                            <option value="BSARCH">BS Architecture</option>
+                            <option value="BSCE">BS Civil Engineering</option>
+                            <option value="OTHER">Other / Not Listed</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down sel-arrow"></i>
+                    </div>
+                    <div id="otherCourseWrap" class="other-course-wrap">
+                        <div class="field-wrap">
+                            <i class="fa-solid fa-pen field-ico"></i>
+                            <input type="text" id="otherCourse" placeholder="Specify your course">
+                        </div>
+                    </div>
+                    <span class="field-error" id="err-course"></span>
+                </div>
+
+                <div class="step-nav">
+                    <span></span>
+                    <button type="button" class="btn-next" onclick="nextStep(1)">
+                        Next: Profile <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ═══ STEP 2: PROFILE ═══ -->
+            <div class="form-step" id="step2">
+                <div class="step-heading">
+                    <div class="step-num-badge">02</div>
+                    <h3>Profile & Interests</h3>
+                </div>
+
+                <!-- Profile Photo -->
+                <div class="photo-upload-area">
+                    <div class="photo-preview-ring" id="photoRing" onclick="document.getElementById('profilePhoto').click()">
+                        <div class="photo-preview" id="photoPreview">
+                            <i class="fa-solid fa-camera"></i>
+                            <span>Upload Photo</span>
+                        </div>
+                        <div class="photo-ring-label">JPG · PNG · WEBP · Max 5MB</div>
+                    </div>
+                    <input type="file" id="profilePhoto" accept="image/jpeg,image/png,image/webp" style="display:none">
+                    <div class="photo-hints">
+                        <div class="photo-hint-item"><i class="fa-solid fa-circle-check"></i> Clear face photo</div>
+                        <div class="photo-hint-item"><i class="fa-solid fa-circle-check"></i> Decent background</div>
+                        <div class="photo-hint-item"><i class="fa-solid fa-circle-check"></i> Recent photo</div>
+                    </div>
+                </div>
+
+                <!-- Social Media -->
+                <div class="sub-section-title"><i class="fa-solid fa-share-nodes"></i> Social Media <small>(optional)</small></div>
+                <div class="form-grid-2">
+                    <div class="field-group">
+                        <label class="field-label">Facebook</label>
+                        <div class="field-wrap social-wrap fb-wrap">
+                            <i class="fa-brands fa-facebook-f field-ico"></i>
+                            <input type="text" id="facebook" placeholder="facebook.com/yourname">
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label">Instagram</label>
+                        <div class="field-wrap social-wrap ig-wrap">
+                            <i class="fa-brands fa-instagram field-ico"></i>
+                            <input type="text" id="instagram" placeholder="@yourusername">
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label">TikTok</label>
+                        <div class="field-wrap social-wrap tt-wrap">
+                            <i class="fa-brands fa-tiktok field-ico"></i>
+                            <input type="text" id="tiktok" placeholder="@yourusername">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hobbies -->
+                <div class="sub-section-title mt-20"><i class="fa-solid fa-star"></i> Hobbies & Interests</div>
+                <div class="hobbies-grid" id="hobbiesGrid">
+                    <button type="button" class="hobby-tag" data-val="Reading"><i class="fa-solid fa-book-open"></i> Reading</button>
+                    <button type="button" class="hobby-tag" data-val="Sports"><i class="fa-solid fa-futbol"></i> Sports</button>
+                    <button type="button" class="hobby-tag" data-val="Gaming"><i class="fa-solid fa-gamepad"></i> Gaming</button>
+                    <button type="button" class="hobby-tag" data-val="Music"><i class="fa-solid fa-music"></i> Music</button>
+                    <button type="button" class="hobby-tag" data-val="Art"><i class="fa-solid fa-palette"></i> Art</button>
+                    <button type="button" class="hobby-tag" data-val="Photography"><i class="fa-solid fa-camera-retro"></i> Photography</button>
+                    <button type="button" class="hobby-tag" data-val="Cooking"><i class="fa-solid fa-utensils"></i> Cooking</button>
+                    <button type="button" class="hobby-tag" data-val="Travel"><i class="fa-solid fa-plane"></i> Travel</button>
+                    <button type="button" class="hobby-tag" data-val="Technology"><i class="fa-solid fa-microchip"></i> Technology</button>
+                    <button type="button" class="hobby-tag" data-val="Others"><i class="fa-solid fa-sparkles"></i> Others</button>
+                </div>
+                <input type="hidden" id="hobbies">
+
+                <!-- About Me -->
+                <div class="field-group mt-20">
+                    <label class="field-label">Say Something About Yourself</label>
+                    <div class="textarea-wrap">
+                        <textarea id="aboutMe" placeholder="Tell us about yourself, your interests, or why you're joining this event..." maxlength="500"></textarea>
+                        <div class="char-count"><span id="aboutMeCount">0</span>/500</div>
+                    </div>
+                </div>
+
+                <div class="step-nav">
+                    <button type="button" class="btn-back" onclick="prevStep(2)">
+                        <i class="fa-solid fa-arrow-left"></i> Back
+                    </button>
+                    <button type="button" class="btn-next" onclick="nextStep(2)">
+                        Next: Event <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ═══ STEP 3: EVENT SELECTION ═══ -->
+            <div class="form-step" id="step3">
+                <div class="step-heading">
+                    <div class="step-num-badge">03</div>
+                    <h3>Event Selection & Preferences</h3>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label">Event to Join <span class="req">*</span></label>
+                    <div class="select-wrap">
+                        <select id="eventSelect" required>
+                            <option value="" disabled selected>— Select an Event —</option>
+                            <option value="quiz_bowl">🏆 Academic Quiz Bowl</option>
+                            <option value="sports_fest">⚽ University Sports Fest</option>
+                            <option value="cultural_night">🎭 Cultural Night</option>
+                            <option value="science_fair">🔬 Science & Tech Fair</option>
+                            <option value="leadership">🎤 Leadership Summit</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down sel-arrow"></i>
+                    </div>
+                    <span class="field-error" id="err-event"></span>
+                </div>
+
+                <!-- Event Detail Card -->
+                <div class="event-detail-card" id="eventDetailCard" style="display:none">
+                    <div class="edc-accent"></div>
+                    <div class="edc-body">
+                        <div class="edc-title" id="edcTitle"></div>
+                        <div class="edc-meta">
+                            <span><i class="fa-solid fa-calendar"></i> <span id="edcDate"></span></span>
+                            <span><i class="fa-solid fa-clock"></i> <span id="edcTime"></span></span>
+                            <span><i class="fa-solid fa-location-dot"></i> <span id="edcLocation"></span></span>
+                        </div>
+                        <div class="edc-slots">
+                            <div class="slots-bar">
+                                <div class="slots-fill" id="edcSlotsFill"></div>
+                            </div>
+                            <span id="edcSlotsText"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Special Accommodations -->
+                <div class="sub-section-title mt-20"><i class="fa-solid fa-wheelchair"></i> Special Accommodations</div>
+                <div class="accommodations-grid">
+                    <label class="accom-chip">
+                        <input type="checkbox" name="accommodation" value="dietary">
+                        <span><i class="fa-solid fa-utensils"></i> Dietary Restriction</span>
+                    </label>
+                    <label class="accom-chip">
+                        <input type="checkbox" name="accommodation" value="wheelchair">
+                        <span><i class="fa-solid fa-wheelchair"></i> Wheelchair Access</span>
+                    </label>
+                    <label class="accom-chip">
+                        <input type="checkbox" name="accommodation" value="signLang">
+                        <span><i class="fa-solid fa-hands-asl-interpreting"></i> Sign Language</span>
+                    </label>
+                    <label class="accom-chip">
+                        <input type="checkbox" name="accommodation" value="earlyDismiss">
+                        <span><i class="fa-solid fa-door-open"></i> Early Dismissal</span>
+                    </label>
+                </div>
+
+                <!-- Remarks -->
+                <div class="field-group mt-20">
+                    <label class="field-label">Additional Remarks / Notes</label>
+                    <textarea id="remarks" placeholder="Questions, requests, or any additional information..."></textarea>
+                </div>
+
+                <div class="step-nav">
+                    <button type="button" class="btn-back" onclick="prevStep(3)">
+                        <i class="fa-solid fa-arrow-left"></i> Back
+                    </button>
+                    <button type="button" class="btn-next" onclick="nextStep(3)">
+                        Review <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ═══ STEP 4: REVIEW & SUBMIT ═══ -->
+            <div class="form-step" id="step4">
+                <div class="step-heading">
+                    <div class="step-num-badge">04</div>
+                    <h3>Review & Submit</h3>
+                </div>
+
+                <div class="review-card" id="reviewCard">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Terms -->
+                <div class="terms-box">
+                    <div class="terms-title"><i class="fa-solid fa-file-contract"></i> Terms & Agreement</div>
+                    <p>By submitting, I confirm all information is accurate and I agree to abide by the rules and guidelines of the event and the Office of Student Affairs.</p>
+                    <label class="terms-check-label">
+                        <input type="checkbox" id="termsCheck" required>
+                        <span class="custom-chk"></span>
+                        <strong>I Accept & Agree to the Terms and Conditions</strong>
+                    </label>
+                </div>
+
+                <div class="step-nav">
+                    <button type="button" class="btn-back" onclick="prevStep(4)">
+                        <i class="fa-solid fa-arrow-left"></i> Back
+                    </button>
+                    <button type="submit" id="submitBtn" class="btn-submit">
+                        <span id="submitBtnText"><i class="fa-solid fa-paper-plane"></i> SUBMIT REGISTRATION</span>
+                        <span id="submitBtnLoader" style="display:none"><i class="fa-solid fa-spinner fa-spin"></i> Submitting...</span>
+                    </button>
+                </div>
+            </div>
+
+        </form>
+
+        <!-- SUCCESS MESSAGE -->
+        <div class="success-panel" id="successPanel" style="display:none">
+            <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+            <h2>Registration Successful!</h2>
+            <p>Your registration has been received. Check your email for your confirmation code.</p>
+            <div class="reg-code-display" id="regCodeDisplay"></div>
+            <div class="success-actions">
+                <button class="btn-track" onclick="window.location.href='track.php'"><i class="fa-solid fa-magnifying-glass"></i> Track Registration</button>
+                <button class="btn-register-again" onclick="location.reload()"><i class="fa-solid fa-rotate-right"></i> Register Again</button>
+            </div>
+        </div>
+
+    </section>
+
+</div><!-- end .page-wrapper -->
+
+<!-- FOOTER -->
+<footer class="site-footer">
+    <div class="footer-brand"><i class="fa-solid fa-shield-halved"></i> OSA Event Portal</div>
+    <div class="footer-copy">© 2026 Office of Student Affairs · S.Y. 2026–2027</div>
+    <div class="footer-links">
+        <a href="admin_login.php"><i class="fa-solid fa-lock"></i> Admin Portal</a>
+        <a href="track.php"><i class="fa-solid fa-search"></i> Track Registration</a>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
